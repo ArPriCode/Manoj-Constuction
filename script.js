@@ -114,7 +114,7 @@ const revealObserver = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.1 });
 
-document.querySelectorAll('.service-card, .project-card, .about-card, .stat-item, .ci-item').forEach(el => {
+document.querySelectorAll('.service-card, .project-card, .about-card, .stat-item, .ci-item, .gallery-item').forEach(el => {
   el.classList.add('reveal');
   revealObserver.observe(el);
 });
@@ -165,4 +165,45 @@ window.addEventListener('scroll', () => {
   document.querySelectorAll('.nav-links a').forEach(a => {
     a.style.color = a.getAttribute('href') === `#${current}` ? '#c9a84c' : '';
   });
+});
+
+// ===== GALLERY TOGGLE =====
+function toggleGallery() {
+  const grid = document.getElementById('galleryGrid');
+  const btn = document.getElementById('galleryToggleBtn');
+  const isHidden = grid.style.display === 'none';
+
+  if (isHidden) {
+    grid.style.display = 'grid';
+    grid.style.animation = 'fadeInUp 0.5s ease both';
+    btn.textContent = '✕ Hide Gallery';
+    btn.style.background = 'transparent';
+    btn.style.color = 'var(--gold)';
+    btn.style.border = '1px solid var(--gold)';
+  } else {
+    grid.style.display = 'none';
+    btn.textContent = '📷 Show Gallery';
+    btn.style.background = '';
+    btn.style.color = '';
+    btn.style.border = '';
+  }
+}
+
+// ===== GALLERY LIGHTBOX =====
+function openLightbox(src) {
+  const lb = document.getElementById('lightbox');
+  const img = document.getElementById('lb-img');
+  img.src = src;
+  lb.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+
+// Close on Escape key
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape') closeLightbox();
 });

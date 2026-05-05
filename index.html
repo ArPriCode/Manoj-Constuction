@@ -28,6 +28,8 @@
       <li><a href="#services">Services</a></li>
       <li><a href="#projects">Projects</a></li>
       <li><a href="#stats">Stats</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#profile">Profile</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
     <div class="hamburger" id="hamburger">
@@ -466,6 +468,78 @@
         <span>Bharat Vanijya Eastern</span>
         <span>Neelam Global</span>
       </div>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section id="gallery">
+    <div class="section-label">WORK SITE</div>
+    <h2 class="section-title center">Site <span class="accent">Gallery</span></h2>
+
+    <div class="gallery-toggle-wrap">
+      <button class="btn-primary gallery-toggle-btn" id="galleryToggleBtn" onclick="toggleGallery()">
+        📷 Show Gallery
+      </button>
+    </div>
+
+    <div class="gallery-grid" id="galleryGrid" style="display:none;">
+
+      <div class="gallery-item" onclick="openLightbox('gallery/img1.jpeg')">
+        <img src="gallery/img1.jpeg" alt="Work Site 1" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-zoom">⊕</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('gallery/img2.jpeg')">
+        <img src="gallery/img2.jpeg" alt="Work Site 2" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-zoom">⊕</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('gallery/img3.jpeg')">
+        <img src="gallery/img3.jpeg" alt="Work Site 3" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-zoom">⊕</span>
+        </div>
+      </div>
+
+      <div class="gallery-item" onclick="openLightbox('gallery/img4.jpeg')">
+        <img src="gallery/img4.jpeg" alt="Work Site 4" loading="lazy" />
+        <div class="gallery-overlay">
+          <span class="gallery-zoom">⊕</span>
+        </div>
+      </div>
+
+      <div class="gallery-item gallery-video-item">
+        <video src="gallery/video1.mp4" controls poster="gallery/img1.jpeg"></video>
+        <div class="gallery-video-label">▶ Site Video</div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" onclick="closeLightbox()">
+    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <img id="lb-img" src="" alt="Gallery Image" />
+  </div>
+
+  <!-- EXPERIENCE PROFILE -->
+  <section id="profile">
+    <div class="section-label">CREDENTIALS</div>
+    <h2 class="section-title center">Experience <span class="accent">Profile</span></h2>
+    <div class="profile-intro">
+      <p>Download or view the complete experience profile of M/S Manoj Construction — covering all major projects, client references, and technical capabilities.</p>
+    </div>
+    <div class="profile-actions">
+      <a href="Manoj_Construction_Experience_Profile.pdf" download class="btn-primary">
+        ⬇ Download Profile PDF
+      </a>
+      <a href="Manoj_Construction_Experience_Profile.pdf" target="_blank" class="btn-outline">
+        👁 View in Browser
+      </a>
     </div>
   </section>
 
